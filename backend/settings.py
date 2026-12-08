@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load environment variables from .env file (for local development)
+# Load environment variables from .env file (for local testing)
 load_dotenv(BASE_DIR / '.env')
 
 # SECURITY WARNING: keep the secret key used in production secret!
@@ -17,7 +17,7 @@ SECRET_KEY = 'django-insecure-replace-this-with-your-own-key'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-# Allow Vercel and localhost
+# Allow localhost and Vercel domains
 ALLOWED_HOSTS = ['.vercel.app', '127.0.0.1', 'localhost']
 
 # Application definition
@@ -39,7 +39,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware', # <-- ADDED FOR VERCEL STATIC FILES
+    'whitenoise.middleware.WhiteNoiseMiddleware', # Required for Vercel static files
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -68,7 +68,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'backend.wsgi.application'
 
-# Database
+# Database (Using Supabase via API instead of Django Models)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -92,21 +92,21 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') # <-- ADDED FOR VERCEL
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # --- CUSTOM SETTINGS FOR SUPABASE AND VERCEL ---
 
-# Allow all origins for CORS (so your Vercel frontend can talk to Vercel backend)
+# CORS Settings (Allows your Vercel frontend to talk to your Vercel backend)
 CORS_ALLOW_ALL_ORIGINS = True
 
-# Supabase Credentials (These will be overridden by Vercel Environment Variables in production)
+# Supabase Credentials (Vercel will inject these from Environment Variables)
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
-# Whitenoise storage for static files on Vercel
+# WhiteNoise Storage configuration
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
